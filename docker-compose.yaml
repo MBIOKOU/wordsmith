@@ -1,3 +1,4 @@
+# Utiliser pour gérer plusieurs conteneurs en même temps 
 services:
   db:
     build: db 
@@ -11,4 +12,14 @@ services:
     build: web
     ports:
       - 9999:80
+    volumes:
+      - ./web/static:/static
+    depends_on:
+      - words
+
+
+
+# Comment voir les dossiers présent dans mon conteneur ? 
+# J'ai fait une action, explique moi ce que ça fait, et aussi 
+# comment accéder à mon fork dans le projet aussi, 
 
