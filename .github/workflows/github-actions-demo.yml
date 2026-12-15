@@ -15,15 +15,15 @@ jobs:
         service:
           - name: db
             context: ./db
-            tag: sevrius/wordsmith:db
+            tag: mbiokou/wordsmith:db
 
           - name: words
             context: ./words
-            tag: sevrius/wordsmith:words
+            tag: mbiokou/wordsmith:words
 
           - name: web
             context: ./web
-            tag: sevrius/wordsmith:web
+            tag: mbiokou/wordsmith:web
 
     steps:
       # 1. Récupérer le code du dépôt
