@@ -65,11 +65,22 @@ CMD ["./dispatcher"]
 
         
 # Pour gérer des conteneurs avec Kubernetes, je dois 
+    # Démarrer le cluster : minikube start --driver=docker
+    # Vérifier qu'il fonctionne : kubectl get nodes
+
     # Créer l'espace (ou encore le dossier)   : kubectl create namespace wordsmith  --dry-run=client -o yaml > namespace.yaml
     # Créer les prods du conteneur avec deployment : kubectl create deployment web(nom_deploiement) -n wordsmith(dans le namespace wordsmith) --image=jpetazzo/wordsmith-web:latest(l'image docker) --dry-run=client -o yaml > web-deployment.yaml(nom du fichier yaml)
+    # kubectl apply -f .
+    # Vérifier qu'ils sont bien créé : kubectl get deployments -n wordsmith
     # créer le service : kubectl expose deployment web -n wordsmith --port 80  --dry-run=client -o yaml > web-service.yaml
     # Faire la même chose pour chaque conteneur 
-    # Demander à kubectl d'utiliser les fichiers yaml créé : kubectl apply -f namespace.yaml
-    # kubectl apply -f web-deployment.yaml
-    # kubectl apply -f web-service.yaml
-    # Pour y accéder : kubectl port-forward svc/web -n wordsmith 8080:80
+    # kubectl apply -f .
+    # Pour vérifier que les pods sont bien présent : kubectl get pods -A
+    # Pour vérifier que l'appli fonction :  minikube service web -n wordsmith
+    
+    
+    
+    #- Namespace : organise notre application.
+    # - Deployment : demande à Kubernetes de maintenir les Pods.
+    # - Pod : exécute le conteneur.
+    # - Service : permet de communiquer avec les Pods de façon stable.
